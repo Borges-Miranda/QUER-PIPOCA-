@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipoca para Todos os Gostos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #F59E0B; /* Amber 500 */
+            --color-secondary: #EF4444; /* Red 500 */
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #F3F4F6;
+            color: #374151;
+        }
+        h1, h2, h3, h4, h5, .font-title {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        /* Estilos de Página para simular um livro */
+        .page {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .recipe-card {
+            transition: transform 0.2s ease-in-out;
+        }
+        .recipe-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Estilos de Impressão (Para salvar como PDF) */
+        @media print {
+            body { background: white; }
+            .page {
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+                page-break-after: always;
+            }
+            .no-print { display: none !important; }
+            .recipe-card {
+                page-break-inside: avoid;
+                border: 1px solid #e5e7eb;
+            }
+            .print-break-inside-avoid {
+                page-break-inside: avoid;
+            }
+        }
+
+        .corn-pattern {
+            background-image: radial-gradient(#FDE68A 2px, transparent 2px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Barra de Navegação (Não aparece na impressão) -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50 no-print">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-end items-center">
+            <button onclick="handlePrint()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full font-bold text-sm transition shadow-md flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+                Salvar PDF
+            </button>
+        </div>
+    </nav>
+
+    <!-- PÁGINA 1: CAPA -->
+    <div class="page flex flex-col justify-center items-center text-center min-h-[800px] bg-amber-400 corn-pattern">
+        <div class="bg-white/95 p-10 md:p-16 rounded-3xl shadow-2xl max-w-2xl mx-4 border-4 border-white backdrop-blur-sm">
+            <div class="text-6xl mb-6 animate-bounce">🍿</div>
+            <h1 class="text-5xl md:text-6xl font-bold text-red-600 mb-4 leading-tight">Pipoca para<br>Todos os Gostos</h1>
+            <p class="text-2xl md:text-3xl font-title text-amber-600 mb-8">Explore um Mundo de Sabores</p>
+            <div class="w-24 h-1 bg-red-500 mx-auto rounded-full mb-8"></div>
+            <p class="text-gray-600 text-lg">Receitas criativas, doces, salgadas e opções saudáveis para você se surpreender.</p>
+        </div>
+    </div>
+
+    <!-- PÁGINA 2: ÍNDICE & INTRODUÇÃO -->
+    <div class="page p-8 md:p-16 relative">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-amber-100 rounded-bl-full -z-10 opacity-50"></div>
+        
+        <h2 class="text-4xl font-bold text-red-500 border-b-2 border-amber-200 pb-4 mb-8">Índice</h2>
+        <ul class="space-y-3 mb-16 text-lg font-medium text-gray-700">
+            <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-sm">1</span> Introdução: Muito além da pipoca tradicional</li>
+            <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-sm">2</span> Receitas Salgadas: Simples, mas cheias de sabor</li>
+            <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-sm">3</span> Sabores que Encantam: Receitas Doces</li>
+            <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-sm">4</span> Receitas Saudáveis: Equilíbrio e leveza</li>
+            <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-sm">5</span> Pipoca sem milho: Novas possibilidades</li>
+            <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-sm">6</span> O segredo da pipoca perfeita</li>
+            <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-sm">7</span> Pipoca na Airfryer: Praticidade no dia a dia</li>
+        </ul>
+
+        <div class="mt-12 print-break-inside-avoid">
+            <h2 class="text-3xl font-bold text-amber-500 mb-6 flex items-center gap-3">
+                <span class="text-red-500 text-4xl">1.</span> Introdução
+            </h2>
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Muito além da pipoca tradicional</h3>
+            
+            <div class="prose prose-lg text-gray-600 max-w-none space-y-4">
+                <p>A pipoca é um daqueles alimentos simples que fazem parte da vida de quase todo mundo. Presente em momentos de lazer, como assistir a um filme ou reunir amigos, ela carrega um valor afetivo que vai muito além do sabor.</p>
+                <p>Mas, apesar de tão comum, a pipoca ainda é pouco explorada em todo o seu potencial. Com alguns ingredientes e um toque de criatividade, ela pode se transformar em uma experiência completamente nova — seja em versões doces, salgadas, saudáveis ou até mesmo alternativas ao milho tradicional.</p>
+                <p>Nos últimos anos, a pipoca ganhou novas formas, sabores e apresentações, conquistando espaço não apenas como lanche, mas também como sobremesa e até produto gourmet. Essa versatilidade permite agradar diferentes paladares e se adaptar a diversas ocasiões.</p>
+                
+                <div class="bg-amber-50 p-6 rounded-2xl border border-amber-200 my-8 shadow-sm">
+                    <p class="font-bold text-gray-800 text-center text-lg">Este ebook é um convite para explorar todas essas possibilidades.</p>
+                    <p class="text-center mt-2 text-amber-800">Aqui, você encontrará receitas práticas, ideias criativas e dicas essenciais para elevar a pipoca a um novo nível — seja para consumo próprio ou para surpreender outras pessoas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA 3: RECEITAS SALGADAS -->
+    <div class="page p-8 md:p-16 bg-white">
+        <div class="mb-10 text-center">
+            <span class="text-5xl mb-4 block">🧀</span>
+            <h2 class="text-4xl font-bold text-amber-500 mb-2">2. Receitas Salgadas</h2>
+            <p class="text-xl text-gray-500 font-title">Simples, mas cheias de sabor</p>
+            <p class="text-gray-600 mt-4 max-w-2xl mx-auto">A pipoca salgada é a versão mais tradicional e, muitas vezes, a mais consumida no dia a dia. No entanto, isso não significa que ela precisa ser básica. Com pequenos ajustes e combinações de temperos, é possível transformar completamente o sabor sem complicar o preparo.</p>
+            <p class="text-gray-600 mt-2 font-bold">As receitas a seguir mostram como é fácil inovar mantendo a praticidade.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Receita 1 -->
+            <div class="recipe-card bg-orange-50 rounded-2xl p-6 shadow-sm border border-orange-100 flex flex-col h-full">
+                <h3 class="text-xl font-bold text-orange-800 mb-2">Pipoca de Parmesão com Ervas</h3>
+                <p class="text-sm text-orange-600 italic mb-4">Uma opção leve e aromática, perfeita para quem quer sair do comum sem exageros.</p>
+                <div class="mb-4">
+                    <h4 class="font-bold text-gray-800 mb-2 flex items-center gap-2"><svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg> Ingredientes</h4>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1 text-sm">
+                        <li>½ xícara de milho de pipoca</li>
+                        <li>1 colher de sopa de manteiga</li>
+                        <li>3 colheres de sopa de queijo parmesão ralado</li>
+                        <li>Ervas finas ou orégano a gosto</li>
+                        <li>Sal a gosto</li>
+                    </ul>
+                </div>
+                <div class="mt-auto pt-4 border-t border-orange-200">
+                    <h4 class="font-bold text-gray-800 mb-2">Modo de preparo</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Prepare a pipoca normalmente. Ainda quente, adicione a manteiga e misture bem. Acrescente o parmesão e as ervas, envolvendo todos os grãos até que fiquem bem temperados.</p>
+                </div>
+            </div>
+
+            <!-- Receita 2 -->
+            <div class="recipe-card bg-red-50 rounded-2xl p-6 shadow-sm border border-red-100 flex flex-col h-full">
+                <h3 class="text-xl font-bold text-red-800 mb-2">Pipoca Sabor Churrasco</h3>
+                <p class="text-sm text-red-600 italic mb-4">Intensa e marcante, ideal para quem gosta de sabores mais fortes.</p>
+                <div class="mb-4">
+                    <h4 class="font-bold text-gray-800 mb-2 flex items-center gap-2"><svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg> Ingredientes</h4>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1 text-sm">
+                        <li>½ xícara de milho</li>
+                        <li>1 colher de sopa de óleo</li>
+                        <li>1 colher de chá de páprica defumada</li>
+                        <li>½ colher de chá de alho em pó</li>
+                        <li>Sal a gosto</li>
+                    </ul>
+                </div>
+                <div class="mt-auto pt-4 border-t border-red-200">
+                    <h4 class="font-bold text-gray-800 mb-2">Modo de preparo</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Estoure a pipoca e, ainda quente, misture os temperos. Mexa bem para distribuir o sabor de forma uniforme.</p>
+                </div>
+            </div>
+
+            <!-- Receita 3 -->
+            <div class="recipe-card bg-yellow-50 rounded-2xl p-6 shadow-sm border border-yellow-100 flex flex-col h-full md:col-span-2 md:w-1/2 md:mx-auto">
+                <h3 class="text-xl font-bold text-yellow-800 mb-2">Pipoca Amanteigada com Alho</h3>
+                <p class="text-sm text-yellow-600 italic mb-4">Uma versão mais elaborada da clássica pipoca com manteiga.</p>
+                <div class="mb-4">
+                    <h4 class="font-bold text-gray-800 mb-2 flex items-center gap-2"><svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg> Ingredientes</h4>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1 text-sm">
+                        <li>½ xícara de milho</li>
+                        <li>2 colheres de sopa de manteiga</li>
+                        <li>1 dente de alho picado</li>
+                        <li>Sal a gosto</li>
+                    </ul>
+                </div>
+                <div class="mt-auto pt-4 border-t border-yellow-200">
+                    <h4 class="font-bold text-gray-800 mb-2">Modo de preparo</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Derreta a manteiga com o alho em fogo baixo, evitando que queime. Misture à pipoca pronta e finalize com sal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA 4: RECEITAS DOCES -->
+    <div class="page p-8 md:p-16 bg-amber-500 text-white relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 text-9xl opacity-10">🍫</div>
+        <div class="absolute bottom-10 -left-10 text-9xl opacity-10">🍬</div>
+        
+        <div class="mb-10 text-center relative z-10">
+            <h2 class="text-4xl font-bold mb-2 text-white">3. Sabores que Encantam</h2>
+            <p class="text-xl text-amber-100 font-title">Receitas Doces</p>
+            <p class="text-amber-50 mt-4 max-w-2xl mx-auto">A pipoca doce tem o poder de transformar um lanche simples em uma verdadeira sobremesa. Com texturas crocantes e sabores envolventes, ela agrada desde os paladares mais clássicos até os que buscam algo diferente.</p>
+            <p class="text-amber-100 mt-2 font-bold italic">Neste capítulo, você encontrará receitas que combinam praticidade com um toque especial de indulgência.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+            <!-- Receita Doce 1 -->
+            <div class="recipe-card bg-white rounded-2xl p-6 shadow-xl text-gray-800 flex flex-col h-full">
+                <h3 class="text-lg font-bold text-amber-600 mb-2">Leite em Pó com Chocolate</h3>
+                <p class="text-xs text-gray-500 italic mb-4">Cremosa, doce e equilibrada na medida certa.</p>
+                <div class="mb-4">
+                    <h4 class="font-bold text-sm mb-2 border-b pb-1">Ingredientes</h4>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1 text-sm">
+                        <li>½ xíc. de milho</li>
+                        <li>1 xíc. de açúcar</li>
+                        <li>½ xíc. de água</li>
+                        <li>½ xíc. de leite em pó</li>
+                        <li>100g de chocolate meio amargo</li>
+                    </ul>
+                </div>
+                <div class="mt-auto pt-4">
+                    <h4 class="font-bold text-sm mb-2 border-b pb-1">Preparo</h4>
+                    <p class="text-xs text-gray-600">Prepare a pipoca com o açúcar e a água, mexendo até caramelizar. Com ela ainda quente, adicione o leite em pó e misture bem. Finalize com o chocolate derretido.</p>
+                </div>
+            </div>
+
+            <!-- Receita Doce 2 -->
+            <div class="recipe-card bg-white rounded-2xl p-6 shadow-xl text-gray-800 flex flex-col h-full">
+                <h3 class="text-lg font-bold text-amber-600 mb-2">Caramelizada Clássica</h3>
+                <p class="text-xs text-gray-500 italic mb-4">Crocante e tradicional, perfeita para qualquer momento.</p>
+                <div class="mb-4">
+                    <h4 class="font-bold text-sm mb-2 border-b pb-1">Ingredientes</h4>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1 text-sm">
+                        <li>½ xíc. de milho</li>
+                        <li>1 xíc. de açúcar</li>
+                        <li>½ xíc. de água</li>
+                    </ul>
+                </div>
+                <div class="mt-auto pt-4">
+                    <h4 class="font-bold text-sm mb-2 border-b pb-1">Preparo</h4>
+                    <p class="text-xs text-gray-600">Misture tudo na panela e leve ao fogo, mexendo até estourar e caramelizar.</p>
+                </div>
+            </div>
+
+            <!-- Receita Doce 3 -->
+            <div class="recipe-card bg-white rounded-2xl p-6 shadow-xl text-gray-800 flex flex-col h-full">
+                <h3 class="text-lg font-bold text-amber-600 mb-2">Pipoca de Churros</h3>
+                <p class="text-xs text-gray-500 italic mb-4">Doce, aromática e cheia de personalidade.</p>
+                <div class="mb-4">
+                    <h4 class="font-bold text-sm mb-2 border-b pb-1">Ingredientes</h4>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1 text-sm">
+                        <li>Pipoca pronta</li>
+                        <li>½ xíc. de açúcar</li>
+                        <li>1 colher (chá) de canela</li>
+                        <li>1 colher (sopa) de manteiga</li>
+                    </ul>
+                </div>
+                <div class="mt-auto pt-4">
+                    <h4 class="font-bold text-sm mb-2 border-b pb-1">Preparo</h4>
+                    <p class="text-xs text-gray-600">Misture a manteiga na pipoca ainda quente e finalize com açúcar e canela.</p>
+                </div>
+            </div>
+
+            <!-- Receita Doce 4 -->
+            <div class="recipe-card bg-white rounded-2xl p-6 shadow-xl text-gray-800 flex flex-col h-full">
+                <h3 class="text-lg font-bold text-amber-600 mb-2">Pipoca com Chocolate Crocante</h3>
+                <p class="text-xs text-gray-500 italic mb-4">Uma opção intensa para os amantes de chocolate.</p>
+                <div class="mb-4">
+                    <h4 class="font-bold text-sm mb-2 border-b pb-1">Ingredientes</h4>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1 text-sm">
+                        <li>Pipoca pronta</li>
+                        <li>150g de chocolate</li>
+                        <li>2 colheres de açúcar</li>
+                    </ul>
+                </div>
+                <div class="mt-auto pt-4">
+                    <h4 class="font-bold text-sm mb-2 border-b pb-1">Preparo</h4>
+                    <p class="text-xs text-gray-600">Misture o chocolate derretido na pipoca e finalize com açúcar. Deixe esfriar para formar uma casquinha crocante.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA 5: SAUDÁVEIS & SEM MILHO -->
+    <div class="page p-8 md:p-16">
+        
+        <!-- Saudáveis -->
+        <div class="mb-16 print-break-inside-avoid">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-2xl">🌿</div>
+                <div>
+                    <h2 class="text-3xl font-bold text-green-600">4. Receitas Saudáveis</h2>
+                    <p class="text-gray-500 font-title">Equilíbrio e leveza</p>
+                </div>
+            </div>
+            <p class="text-gray-600 mb-8">Para quem busca opções mais leves, a pipoca também pode ser uma excelente aliada. Naturalmente rica em fibras, ela pode ser preparada de forma mais saudável sem perder o sabor.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-green-50 p-5 rounded-xl border border-green-100">
+                    <h3 class="font-bold text-green-800 mb-3">Azeite e Ervas</h3>
+                    <p class="text-xs text-green-600 italic mb-2">Simples, leve e aromática.</p>
+                    <ul class="text-sm text-gray-600 mb-3 space-y-1 list-disc list-inside">
+                        <li>½ xícara de milho</li>
+                        <li>1 c. (sopa) de azeite</li>
+                        <li>Ervas secas e Sal</li>
+                    </ul>
+                    <p class="text-xs text-gray-500 border-t border-green-200 pt-2">Prepare a pipoca com pouco ou nenhum óleo. Finalize com azeite, ervas e sal.</p>
+                </div>
+                
+                <div class="bg-green-50 p-5 rounded-xl border border-green-100">
+                    <h3 class="font-bold text-green-800 mb-3">Cacau e Mel</h3>
+                    <p class="text-xs text-green-600 italic mb-2">Uma alternativa doce equilibrada.</p>
+                    <ul class="text-sm text-gray-600 mb-3 space-y-1 list-disc list-inside">
+                        <li>Pipoca pronta</li>
+                        <li>1 c. (chá) de cacau em pó</li>
+                        <li>1 colher de mel</li>
+                    </ul>
+                    <p class="text-xs text-gray-500 border-t border-green-200 pt-2">Misture tudo com a pipoca ainda quente.</p>
+                </div>
+
+                <div class="bg-green-50 p-5 rounded-xl border border-green-100">
+                    <h3 class="font-bold text-green-800 mb-3">Sem Óleo</h3>
+                    <p class="text-xs text-green-600 italic mb-2">Feita em panela ou micro-ondas.</p>
+                    <p class="text-xs text-gray-500 border-t border-green-200 pt-2">Pode ser feita em panela antiaderente ou no micro-ondas, mantendo o sabor com menos gordura.</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-gray-200 my-10">
+
+        <!-- Sem Milho -->
+        <div class="print-break-inside-avoid">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-2xl">✨</div>
+                <div>
+                    <h2 class="text-3xl font-bold text-purple-600">5. Pipoca sem milho</h2>
+                    <p class="text-gray-500 font-title">Novas possibilidades</p>
+                </div>
+            </div>
+            <p class="text-gray-600 mb-8">Embora o milho seja o ingrediente mais comum, existem alternativas criativas que oferecem texturas e sabores diferentes.</p>
+
+            <div class="space-y-4">
+                <div class="flex flex-col md:flex-row gap-4 items-start bg-white border border-gray-100 p-4 rounded-xl shadow-sm">
+                    <div class="bg-purple-50 text-purple-700 px-4 py-2 rounded-lg font-bold whitespace-nowrap w-40 text-center">De Sagu</div>
+                    <div>
+                        <p class="text-sm text-gray-500 italic mb-1">Leve e crocante, surpreende pela textura.</p>
+                        <p class="text-sm text-gray-700"><strong>Preparo:</strong> Frite pequenas quantidades de sagu em óleo quente até expandirem. Escorra e tempere.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-4 items-start bg-white border border-gray-100 p-4 rounded-xl shadow-sm">
+                    <div class="bg-purple-50 text-purple-700 px-4 py-2 rounded-lg font-bold whitespace-nowrap w-40 text-center">De Quinoa</div>
+                    <div>
+                        <p class="text-sm text-gray-500 italic mb-1">Uma opção leve e diferente.</p>
+                        <p class="text-sm text-gray-700"><strong>Preparo:</strong> Aqueça bem a panela e coloque pequenas quantidades de quinoa até estourar.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-4 items-start bg-white border border-gray-100 p-4 rounded-xl shadow-sm">
+                    <div class="bg-purple-50 text-purple-700 px-4 py-2 rounded-lg font-bold whitespace-nowrap w-40 text-center">Grão-de-bico</div>
+                    <div>
+                        <p class="text-sm text-gray-500 italic mb-1">Não estoura como pipoca, mas entrega crocância.</p>
+                        <p class="text-sm text-gray-700"><strong>Preparo:</strong> Asse grão-de-bico temperado até ficar crocante.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA 6: DICAS TÉCNICAS -->
+    <div class="page p-8 md:p-16 bg-gray-50">
+        
+        <!-- A Pipoca Perfeita -->
+        <div class="mb-16 print-break-inside-avoid">
+            <h2 class="text-3xl font-bold text-red-600 mb-6 border-l-4 border-amber-500 pl-4">6. O segredo da pipoca perfeita</h2>
+            <p class="text-gray-600 mb-8 text-lg">Fazer pipoca é simples, mas alguns detalhes fazem toda a diferença no resultado final.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-blue-400">
+                    <h4 class="font-bold text-lg mb-2 flex items-center gap-2">🌽 1. A Escolha</h4>
+                    <p class="text-sm text-gray-600">Utilizar milho de boa qualidade é o primeiro passo. Grãos mais frescos tendem a estourar melhor, resultando em maior rendimento.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-orange-400">
+                    <h4 class="font-bold text-lg mb-2 flex items-center gap-2">🔥 2. A Temperatura</h4>
+                    <p class="text-sm text-gray-600">Outro ponto importante é a temperatura: o óleo deve estar quente antes de adicionar o milho, garantindo um estouro uniforme.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-yellow-400">
+                    <h4 class="font-bold text-lg mb-2 flex items-center gap-2">⚖️ 3. A Quantidade</h4>
+                    <p class="text-sm text-gray-600">Evitar sobrecarregar a panela também é essencial. Quando há milho demais, o calor não se distribui corretamente, prejudicando o preparo.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-red-400">
+                    <h4 class="font-bold text-lg mb-2 flex items-center gap-2">⏱️ 4. O Tempo</h4>
+                    <p class="text-sm text-gray-600">Durante o processo, mexer levemente ajuda a evitar que os grãos queimem. O momento de desligar o fogo é crucial: assim que os estouros diminuírem, é hora de retirar a pipoca.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Airfryer -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 print-break-inside-avoid">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/3 text-center">
+                    <div class="w-24 h-24 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+                        💨
+                    </div>
+                    <h2 class="text-2xl font-bold text-teal-700">7. Pipoca na Airfryer</h2>
+                    <p class="text-teal-600 font-title">Praticidade no dia a dia</p>
+                </div>
+                
+                <div class="md:w-2/3 border-l-0 md:border-l-2 border-gray-100 md:pl-8">
+                    <p class="text-gray-600 mb-4">A airfryer se tornou uma grande aliada na cozinha, e também pode ser utilizada no preparo de pipoca. Embora o resultado seja um pouco diferente do método tradicional, é uma alternativa prática e com menos gordura.</p>
+                    <p class="text-gray-600 text-sm mb-4 italic">Para preparar, é importante utilizar pequenas quantidades de milho e, se possível, um recipiente que evite que os grãos se espalhem.</p>
+                    
+                    <div class="bg-teal-50 rounded-xl p-5 mt-4">
+                        <h4 class="font-bold text-teal-800 mb-3">Passo a passo:</h4>
+                        <ol class="list-decimal list-inside space-y-2 text-sm text-teal-900 font-medium">
+                            <li>Preaqueça a airfryer a 200°C</li>
+                            <li>Coloque o milho com um leve fio de óleo</li>
+                            <li>Deixe por cerca de 8 a 10 minutos</li>
+                            <li>Retire quando os estouros diminuírem</li>
+                        </ol>
+                        <p class="text-xs text-teal-700 mt-4 font-bold">O resultado é uma pipoca leve, ideal para quem busca praticidade sem abrir mão do sabor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PÁGINA FINAL (Contra-capa) -->
+    <div class="page flex items-center justify-center text-center p-16 bg-amber-50 min-h-[400px]">
+        <div>
+            <div class="text-5xl mb-4">🍿</div>
+            <h2 class="text-2xl font-bold text-amber-600 font-title mb-2">Bom Apetite!</h2>
+            <p class="text-gray-500">Aproveite sua sessão de cinema e seus novos sabores.</p>
+        </div>
+    </div>
+
+    <!-- Modal de Aviso de Impressão -->
+    <div id="print-modal" class="fixed inset-0 bg-black/50 z-[60] hidden flex items-center justify-center no-print backdrop-blur-sm">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center mx-4">
+            <div class="text-4xl mb-4">🖨️</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Aviso de Impressão</h3>
+            <p class="text-gray-600 text-sm mb-6">Como você está visualizando dentro da plataforma de edição, a impressão é bloqueada pelo navegador por segurança. Para salvar como PDF de verdade, <strong>abra este arquivo .html com um clique duplo no seu computador</strong>.</p>
+            <button onclick="document.getElementById('print-modal').classList.add('hidden')" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-full font-bold transition w-full">
+                Entendi
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function handlePrint() {
+            try {
+                // Verifica se está rodando dentro do visualizador da plataforma (iframe)
+                if (window.self !== window.top) {
+                    document.getElementById('print-modal').classList.remove('hidden');
+                } else {
+                    // Funciona normalmente quando aberto direto no seu navegador
+                    window.print(); 
+                }
+            } catch (e) {
+                window.print();
+            }
+        }
+    </script>
+</body>
+</html>
